@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni_bot - Adilet Medetuly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Exo+2:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. НЕГІЗГІ БАПТАУЛАР --- */
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --dark-bg: #050510;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Артқы фон (Терең ғарыш эффектісі) */
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #000 90%);
+            z-index: -2;
+        }
+        
+        /* Тор (Grid) эффектісі */
+        .grid-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            perspective: 1000px;
+            transform: scale(1.2);
+        }
+
+        /* --- 2. НАВИГАЦИЯ (NAVBAR) --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 0;
+            background: rgba(5, 5, 16, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            position: relative;
+        }
+        nav a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* --- 3. БАСТЫ БЕТ (HERO) --- */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* AI Анимациясы (Суретсіз логотип) */
+        .ai-core-container {
+            position: relative;
+            width: 200px; height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .core-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid transparent;
+        }
+        .c1 { width: 100%; height: 100%; border-top-color: var(--neon-blue); animation: spin 4s linear infinite; }
+        .c2 { width: 80%; height: 80%; border-bottom-color: var(--neon-purple); animation: spin 6s linear infinite reverse; }
+        .c3 { width: 60%; height: 60%; background: radial-gradient(circle, var(--neon-blue), transparent); opacity: 0.5; animation: pulse 2s infinite; }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4em;
+            margin: 0;
+            background: linear-gradient(90deg, #fff, var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.2em;
+            color: #aaa;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .btn-main {
+            margin-top: 40px;
+            padding: 15px 50px;
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+            text-decoration: none;
+            font-size: 1.2em;
+            border-radius: 50px;
+            transition: 0.4s;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+        }
+        .btn-main:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 50px var(--neon-blue);
+            transform: scale(1.05);
+        }
+
+        /* --- 4. ЕРЕКШЕЛІКТЕР (CARDS) --- */
+        .features-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+        }
+        .card {
+            background: var(--glass);
+            padding: 40px;
+            width: 300px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: var(--neon-purple);
+            box-shadow: 0 10px 40px rgba(188, 19, 254, 0.2);
+        }
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-purple);
+            font-size: 1.5em;
+        }
+        .card p { color: #ccc; line-height: 1.6; }
+
+        /* --- 5. АВТОР (CREATOR) --- */
+        .creator-badge {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.1));
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 600px;
+            position: relative;
+        }
+        .creator-badge h2 {
+            font-family: 'Orbitron';
+            color: white;
+            margin-bottom: 10px;
+        }
+        .dev-name {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0;
+            font-family: 'Orbitron', sans-serif;
+        }
+        .role {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: #555;
+            font-size: 0.8em;
+            background: #020205;
+        }
+
+        /* АНИМАЦИЯЛАР */
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 0% { transform: scale(0.9); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 0.8; } 100% { transform: scale(0.9); opacity: 0.5; } }
+
+        /* МОБИЛЬДІК БЕЙІМДЕУ */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .features-grid { flex-direction: column; }
+            nav { gap: 20px; font-size: 0.8em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+
+    <nav>
+        <a href="#home">Басты бет</a>
+        <a href="#features">Мүмкіндіктер</a>
+        <a href="#creators">Автор</a>
+    </nav>
+
+    <section id="home">
+        <div class="ai-core-container">
+            <div class="core-circle c1"></div>
+            <div class="core-circle c2"></div>
+            <div class="core-circle c3"></div>
+        </div>
+        
+        <h1>Uni_bot</h1>
+        <p class="tagline">Жаңа заманның дауыстық көмекшісі</p>
+        
+        <a href="https://t.me/Uni0889_bot" class="btn-main">ІСКЕ ҚОСУ 🚀</a>
+    </section>
+
+    <section id="features">
+        <h2 style="font-family: 'Orbitron'; font-size: 3em; margin-bottom: 50px;">Артықшылықтар</h2>
+        <div class="features-grid">
+            <div class="card">
+                <h3>🗣 Табиғи Дауыс</h3>
+                <p>Робот екені білінбейді. Эмоция, тыныс алу және кідірістер — бәрі адам сияқты.</p>
+            </div>
+            <div class="card">
+                <h3>🌍 3 Тілде</h3>
+                <p>Қазақ тілі, Орыс тілі және Ағылшын тілі. Акцентсіз, таза сөйлеу.</p>
+            </div>
+            <div class="card">
+                <h3>⚡️ Лездік Жылдамдық</h3>
+                <p>Сервердегі күшті процессорлар арқылы мәтінді 2 секундта аудиоға айналдырады.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="creators">
+        <div class="creator-badge">
+            <h2>Жоба авторы</h2>
+            <div class="role">Lead Developer & Creator</div>
+            <div class="dev-name">Adilet Medetuly</div>
+            <p>Қазақ тілін цифрлық кеңістікте дамытуға үлес қосып жүрген жас маман. Uni_bot — бұл болашаққа жасалған алғашқы қадам.</p>
+            <p style="margin-top: 20px; color: #aaa;">📍 Kazakhstan, 2026</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Uni_bot. All rights reserved by Adilet Medetuly.</p>
+    </footer>
+
+</body>
+</html>
